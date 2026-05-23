@@ -1,0 +1,22 @@
+sip:
+  server: pbx.example.com       # 3CX hostname or IP
+  port: 5060
+  username: "1002"              # SIP extension number
+  auth_id: "1002"               # 3CX auth ID (check extension settings)
+  password: "your-sip-password"
+  display_name: "Weather Line"
+  transport: udp                # udp | tcp | tls
+  register_interval: 300s
+  local_port: 5060
+  rtp_port_min: 10000
+  rtp_port_max: 10100
+
+audio:
+  codec: PCMU                   # PCMU (G.711 µ-law) or PCMA (G.711 A-law)
+
+weather:
+  http_timeout: 10s             # Timeout for geocoding + weather API requests
+
+logging:
+  level: info                   # debug | info | warn | error
+  format: json                  # json | text

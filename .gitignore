@@ -1,0 +1,19 @@
+# Compiled binaries
+bin/
+
+# Live config (contains credentials — use configs/config.example.yaml as template)
+configs/config.yaml
+
+# IDE / editor
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# macOS
+.DS_Store
+
+# Go test cache / coverage
+*.test
+*.out
+coverage.html

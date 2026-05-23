@@ -1,0 +1,40 @@
+#!/bin/sh
+#
+# FreeBSD rc.d service script for call_weather (Podman container).
+#
+# Install:
+#   cp call_weather.rc /usr/local/etc/rc.d/call_weather
+#   chmod +x /usr/local/etc/rc.d/call_weather
+#   echo 'call_weather_enable="YES"' >> /etc/rc.conf
+#
+# The Podman container must already exist (created via `podman run`).
+# rc.d simply starts/stops it across reboots.
+#
+# PROVIDE: call_weather
+# REQUIRE: NETWORKING
+# KEYWORD: shutdown
+
+. /etc/rc.subr
+
+name="call_weather"
+rcvar="${name}_enable"
+
+start_cmd="${name}_start"
+stop_cmd="${name}_stop"
+status_cmd="${name}_status"
+
+call_weather_start() {
+    podman start call_weather
+}
+
+call_weather_stop() {
+    podman stop -t 10 call_weather
+}
+
+call_weather_status() {
+    podman ps -a --filter name=call_weather --format table
+}
+
+load_rc_config $name
+: ${call_weather_enable:="NO"}
+run_rc_command "$1"
